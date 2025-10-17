@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Web Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(-45deg, #1f2c2c, #918dab, #6a11cb, #2515fc);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #f1f1f1;
+      margin: 0;
+      padding: 0;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      color: #ffdd59;
+      font-size: 2rem;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0974e1;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .profile img:hover {
+      box-shadow: 0 0 20px rgba(9, 1, 22, 0.9);
+      transform: scale(1.08);
+    }
+
+    .bio {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #c7ecee;
+    }
+
+    .goal {
+      font-size: 1rem;
+      color: #ffeaa7;
+    }
+
+    .skills {
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .skills h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .skill-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      font-weight: bold;
+      color: white;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: float 3s ease-in-out infinite;
+      background-size: 200% 200%;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      background-position: right center;
+    }
+
+    .html { background: linear-gradient(45deg, #e67e22, #f39c12); }
+    .css { background: linear-gradient(45deg, #2980b9, #3498db); }
+    .java { background: linear-gradient(45deg, #e74c3c, #c0392b); }
+    .csharp { background: linear-gradient(45deg, #8e44ad, #9b59b6); }
+    .network { background: linear-gradient(45deg, #27ae60, #2ecc71); }
+
+    .quote {
+      font-style: italic;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-left: 5px solid #ff7675;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      color: #fab1a0;
+    }
+
+    .contacts {
+      text-align: center;
+    }
+
+    .contacts h2 {
+      color: #55efc4;
+    }
+
+    .contacts a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      flex-wrap: wrap;
+    }
+
+    .contacts a:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .facebook-btn {
+      background: linear-gradient(45deg, #3b5998);
+      color: white;
+    }
+
+    .facebook-btn:hover {
+      background: linear-gradient(45deg, #4a69bd);
+    }
+
+    .gmail-btn {
+      background: linear-gradient(45deg, #d93025);
+      color: white;
+    }
+
+    .gmail-btn:hover {
+      background: linear-gradient(45deg, #ea4335);
+    }
+
+    .icon {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .facebook-icon {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg');
+    }
+
+    .email-icon {
+      background-image: url('https://cdn-icons-png.flaticon.com/512/732/732200.png');
+    }
+
+    /* --- RESPONSIVENESS --- */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      header h1 {
+        font-size: 1.6rem;
+      }
+      .profile img {
+        width: 120px;
+        height: 120px;
+      }
+      .bio, .goal {
+        font-size: 0.95rem;
+      }
+      .contacts a {
+        width: 90%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.3rem;
+      }
+      .profile img {
+        width: 100px;
+        height: 100px;
+      }
+      .bio, .goal {
+        font-size: 0.9rem;
+      }
+      .card {
+        font-size: 0.9rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>G</h1>
+      <p><strong>Course & Year:</strong> <strong>BSIT-3B</strong></p>
+    </header>
+
+    <section class="profile">
+      <img src="" alt="Profile Picture">
+      <p class="bio">
+        I am a passionate and dedicated student who loves exploring technology. 
+        My goal is to gain knowledge that will help me create innovative and useful solutions. 
+        I enjoy learning and pushing myself to grow in both technical and personal aspects.
+      </p>
+      <p class="goal"><strong>Goal after graduation:</strong> To become a Backend Developer and contribute to a reputable tech company.</p>
+    </section>
+
+    <section class="skills">
+      <h2>Technical Skills</h2>
+      <div class="skill-cards">
+        <div class="card html">HTML</div>
+        <div class="card css">CSS</div>
+        <div class="card java">JAVA</div>
+        <div class="card csharp">C#</div>
+        <div class="card network">Networking Fundamentals</div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <blockquote> "Okay" </blockquote>
+    </section>
+
+    <section class="contacts">
+      <h2>Contact Me</h2>
+      <a href="" target="_blank" class="facebook-btn">
+        <span class="icon facebook-icon"></span> Facebook
+      </a>
+      <a href="" target="_blank" class="gmail-btn">
+        <span class="icon email-icon"></span> Gmail
+      </a>
+    </section>
+  </div>
+</body>
+</html>

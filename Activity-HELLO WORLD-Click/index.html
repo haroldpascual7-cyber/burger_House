@@ -1,0 +1,99 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-image: url("gg.jpg");
+        background-size: cover;
+
+    }
+
+    #container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    h1 {
+        color: #ffffff;
+    }
+    h3{
+        color: #ffffff;
+    }
+
+    #output {
+        margin-top: 20px;
+        padding: 50px;
+        border: 1px solid #fafafa;
+        border-radius: 5px;
+        color: #ffffff;
+        background-color: transparent;
+        text-align: center;
+        width: 300px;
+        justify-content: center;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 20px;
+        cursor: pointer;
+        background-color: transparent;
+        color: #fafafa;
+        border-color: #fafafa;
+      
+
+    }
+
+    #output-text {
+        margin-top: 10px;
+        font-size: 18px;
+        color: #ffffff;
+        font-style: sans-serif;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    #image {
+        margin-bottom: 20px;
+    }
+</style>
+
+<body>
+    <div id="container">
+
+        <h1>
+            MY INFORMATION
+        </h1>
+        <h3>
+            Harold Pascual
+        </h3>
+        <div id="output">
+            <button onclick="toggleText()">Click Me</button>
+            <p id="output-text">This is my initial message</p>
+
+        </div>
+        <script>
+
+            function toggleText() {
+                const outputText = document.getElementById("output-text");
+                const current = outputText.textContent.trim();
+                if (current === "This is my initial message") {
+                    outputText.textContent = "HI, Welcome to my website click me to see my information";
+                } else if(current === "HI, Welcome to my website click me to see my information") {
+                    outputText.textContent = "My goal is to become a web developer";
+                } else if(current === "My goal is to become a web developer") {
+                    outputText.textContent = "This is my initial message";
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harold N. Pascual | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-container">
+            <img src="MY WEBSITE LOGO.png" alt="Harold Portfolio Logo" class="logo-img">
+            <ul class="nav-links">
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contacts</a></li>
+            </ul>
+        </div>
+
+    </nav>
+
+    <header>
+        <section id="profile" class="container">
+            <div class="container">
+                <h1 class="name"> Harold N. Pascual </h1>
+                <h2 class="subtitle">DIT-3B</h2>
+                <img src="image.png" alt="Harold" class="profile-pic">
+            </div>
+
+    </header>
+
+    
+    <section id="about" class="container">
+        <h2>About Me</h2>
+        <p class="bio">
+            I am a passionate IT student focused on web development and technology solutions.
+            My journey in Information Technology has equipped me with skills in creating functional and visually
+            appealing websites,
+            as well as problem-solving in tech-related projects.
+        </p>
+        <p class="goals">
+            <strong>Goals:</strong> To become a skilled full-stack developer and contribute to impactful, real-world
+            projects that make technology accessible and efficient for everyone.
+        </p>
+    </section>
+    <section id="skills" class="container">
+        <h2>My Skills</h2>
+        <article class="skill-category">
+            <h3>Frontend Development</h3>
+
+            <div class="skill">
+                <span>HTML</span>
+                <div class="progress-bar">
+                    <div class="fill" style="width: 75%">75%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <span>CSS</span>
+                <div class="progress-bar">
+                    <div class="fill" style="width: 78%">78%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <span>JavaScript</span>
+                <div class="progress-bar">
+                    <div class="fill" style="width: 77%">77%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <span>Node.js</span>
+                <div class="progress-bar">
+                    <div class="fill" style="width: 73%">73%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <span>Express.js</span>
+                <div class="progress-bar">
+                    <div class="fill" style="width: 75%">75%</div>
+                </div>
+            </div>
+
+            <p>
+                I have a strong passion for HTML, focusing on creating clean, semantic, and well-structured web
+                pages that ensure accessibility and maintainability. My approach emphasizes industry best
+                practices to produce code that is both efficient and easy to understand.
+            </p>
+           
+
+          
+       
+        </article>
+    </section>
+
+
+    <blockquote class="dev-quote">
+        “I will not give up because in IT, every problem has a solution waiting to be coded.”
+    </blockquote>
+    
+
+    
+    <section id="contact" class="container">
+        <h2>Contact Me</h2>
+        <h3> Mobile Number: +63 953 389 8268</h3>
+
+        <div class="contact-links">
+            <a href="https://www.facebook.com/share/1Cf32jVYhc/" target="_blank">ⓕ Facebook</a>
+            <a href="https://haroldpascual7@gmail.com/" target="_blank">📩 Email</a>
+            <a href="https://github.com/YourGitHub" target="_blank">💻 GitHub</a>
+            <a href="https://linkedin.com/in/YourLinkedIn" target="_blank">🔗 LinkedIn</a>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2025 Harold N. Pascual. All Rights Reserved.</p>
+    </footer>
+    <script>
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 60; 
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${current}`) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+    <script>
+        window.addEventListener("scroll", function () {
+            const nav = document.querySelector("nav");
+            const profileSection = document.querySelector("header");
+
+            if (window.scrollY > profileSection.offsetHeight - 50) {
+                nav.classList.add("transparent");
+            } else {
+                nav.classList.remove("transparent");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
+
+
+

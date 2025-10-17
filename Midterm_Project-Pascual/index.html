@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harold N. Pascual | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://kit.fontawesome.com/202e3a2a64.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <div id="header">
+    <div class="container">
+      <nav>
+        <img src="MY WEBSITE LOGO.png" class="logo" alt="Logo">
+
+        <!-- Hamburger icon -->
+        <div class="menu-toggle" id="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <ul id="menu">
+          <li><a href="#header">Home</a></li>
+          <li><a href="#about">Resume</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#project">Project</a></li>
+          <li><a href="#laboratory">Laboratory</a></li>
+        </ul>
+      </nav>
+
+      <!-- Hero section -->
+      <div class="hero-section">
+        <div class="profile-box">
+          <img src="PascualProf.jpg" alt="Harold Pascual" class="profile-pic">
+        </div>
+
+        <div class="header-text">
+          <p class="intro">Hi, I'm <span>Harold N. Pascual</span></p>
+          <h3 id="typing" class="glow-text"></h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT / RESUME -->
+<section id="about">
+  <div class="container about-container">
+    
+    <!-- Profile Picture -->
+    <div class="about-img">
+      <img src="PascualProf.jpg" alt="Profile">
+    </div>
+
+    <!-- Resume Content -->
+    <div class="about-content">
+      <h3 class="sub-title">Career Summary</h3>
+      <p>I'm a web developer who enjoys making websites that look good and work well. I use HTML, CSS, and JavaScript to build responsive and easy-to-use sites. I like learning new things and improving my skills to create better projects.</p>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab-links active-link" onclick="openTab(event, 'skills')">Skills</div>
+        <div class="tab-links" onclick="openTab(event, 'links')">Links</div>
+        <div class="tab-links" onclick="openTab(event, 'contact')">Contact</div>
+      </div>
+
+      <!-- Tab Contents -->
+      <div class="tab-content active-tab" id="skills">
+        <ul>
+          <li><strong>Web Developer:</strong> Building web systems</li>
+          <li><strong>UI/UX Designer:</strong> Designing web interfaces</li>
+          <li><strong>App Developer:</strong> Building mobile apps</li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="links">
+        <ul>
+          <li><a href="https://www.facebook.com/harold.pascual.925" target="_blank"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+          <li><a href="https://www.instagram.com/3kiyoshi/" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+          <li><a href="https://github.com/haroldpascual7-cyber" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="contact">
+        <ul>
+          <li><strong>Email:</strong> haroldpascual@gmail.com</li>
+          <li><strong>Contact No:</strong> 09533898268</li>
+          <li><strong>Location:</strong> Km. 71 Matanao, Davao del Sur, Philippines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <h1 class="sub-title">Education</h1>
+      <div class="education-list">
+        <div>
+          <i class="fa-solid fa-school-flag"></i>
+          <span>2023 - 2025</span><br>
+          <strong>Davao del Sur State College</strong><br>
+          College of Computing Engineering Technology
+        </div>
+        <div>
+          <i class="fa-solid fa-school-flag"></i>
+          <span>2021 - 2023</span><br>
+          <strong>Sinawilan Matanao Senior High School</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h1 class="sub-title">Experience</h1>
+    <div class="experience-list">
+      
+      <div>
+        <i class="fa-solid fa-code"></i>
+        <span>2025 - Current</span>
+        <h2>Web Developer at Social</h2>
+        <p>I create and maintain user-friendly websites that are visually appealing. I collaborate with teams to fix issues and ensure everything runs smoothly.</p>
+      </div>
+
+      <div>
+        <i class="fa-solid fa-laptop-code"></i>
+        <span>2023 - 2024</span>
+        <h2>UI/UX Designer</h2>
+        <p>Designed user-centered interfaces and improved usability through research, wireframes, and visuals.</p>
+      </div>
+
+      <div>
+        <i class="fa-brands fa-app-store"></i>
+        <span>2022 - 2023</span>
+        <h2>App Developer at Gentry Timepieces</h2>
+        <p>Developed and tested mobile applications, ensuring smooth performance and engaging user experiences.</p>
+      </div>
+     <!-- NEW EXPERIENCE ADDED -->
+      <div>
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>2025</span>
+        <h2>College Internship</h2>
+        <p>
+          Completed a hands-on internship focused on web and system development. 
+          Contributed to enhancing design elements in the <strong>IMAS (Inventory Management and Attendance System)</strong>, 
+          and gained experience collaborating with real-world development teams to implement software solutions efficiently.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+  </section>
+<!-- PROJECTS -->
+<section id="project">
+  <div class="container">
+    <h1 class="sub-title">Projects</h1>
+    <div class="work-list">
+      
+      <div class="work">
+        <img src="Screenshot 2025-05-10 143735.png" alt="Barangay Health Appointment System">
+        <div class="layer">
+          <h3>Barangay Health Appointment System</h3>
+          <p>The system manages patient appointments and medical records efficiently for barangay health units, using C# and MySQL Workbench.</p>
+          <a href="https://github.com/haroldpascual7-cyber/barangay-health-appointment-system" target="_blank" class="github-btn">
+            <i class="fa-brands fa-github"></i> View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="work">
+        <img src="images/quiz_test.png" alt="Quiz Test">
+        <div class="layer">
+          <h3>Quiz Test</h3>
+          <p>Quiz platform built with HTML, CSS, JS, and PHP to automate quiz-taking and result storage.</p>
+          <a href="https://github.com/haroldpascual7-cyber/quiz-test" target="_blank" class="github-btn">
+            <i class="fa-brands fa-github"></i> View on GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- LABORATORY -->
+<section id="laboratory">
+  <h1 class="sub-title">Laboratory</h1>
+  <div class="lab-list">
+
+    <div class="lab">
+      <img src="activity1.png" alt="Lab 1">
+      <div class="lab-layer">
+        <h3>Laboratory Activity 1</h3>
+        <p>Activity Simple portfolio</p>
+        <a href="https://github.com/haroldpascual7-cyber/activity2" target="_blank" class="github-btn">
+          <i class="fa-brands fa-github"></i> View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="lab">
+      <img src="activity2.png" alt="Lab 2">
+      <div class="lab-layer">
+        <h3>Laboratory Activity 2</h3>
+        <p>Activity 2 Simple Website</p>
+        <a href="https://github.com/haroldpascual7-cyber/activity1" target="_blank" class="github-btn">
+          <i class="fa-brands fa-github"></i> View on GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="lab">
+      <img src="activity3.png" alt="Lab 3">
+      <div class="lab-layer">
+        <h3>Laboratory Activity 3</h3>
+        <p>website Hover text Box,when you click it show a message</p>
+        <a href="https://github.com/haroldpascual7-cyber/activity3" target="_blank" class="github-btn">
+          <i class="fa-brands fa-github"></i> View on GitHub
+        </a>
+      </div>
+    </div>
+<div class="lab">
+      <img src="activity-4.png" alt="Lab 4">
+      <div class="lab-layer">
+        <h3>Laboratory Activity 4</h3>
+        <p>Activity 4 when you click the message box it show a 2 meassege</p>
+        <a href="https://github.com/haroldpascual7-cyber/ACTIVITY4-PASCUAL" target="_blank" class="github-btn">
+          <i class="fa-brands fa-github"></i> View on GitHub
+        </a>
+      </div>
+    </div>
+    <div class="lab">
+      <img src="Activity-5.png" alt="Lab 5">
+      <div class="lab-layer">
+        <h3>Laboratory Activity 5</h3>
+        <p>this activity toggle button when you click it will be a dark and light mode and also learning on consule</p>
+        <a href="https://github.com/haroldpascual7-cyber/PASCUAL_ACTIVITY5" target="_blank" class="github-btn">
+          <i class="fa-brands fa-github"></i> View on GitHub
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact-section">
+  <div class="container">
+    <h1 class="sub-title">Contact</h1>
+    <div class="contact-container">
+      <div class="contact-info">
+        <p><i class="fa-solid fa-envelope"></i> haroldpascual@gmail.com</p>
+        <p><i class="fa-solid fa-phone"></i> 0953-389-8268</p>
+        <p><i class="fa-solid fa-location-dot"></i> Km. 71 Matanao, Davao del Sur, Philippines</p>
+      </div>
+
+      <div class="contact-form">
+        <form>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="5" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+
+  <!-- FOOTER -->
+  <footer class="copyright">
+    <p>Copyright © Harold Pascual <i class=></i> All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

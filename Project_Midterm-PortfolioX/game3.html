@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport"content="width=device-width,initial-scale=1"><title>Flappy</title>
+<style>body{margin:0;background:#071226;color:#e6eef8;font-family:Poppins, sans-serif;text-align:center}canvas{background:#0b2230;border-radius:12px;margin-top:18px}</style>
+</head><body>
+<h1 style="color:#38bdf8;margin-top:12px">Flappy</h1>
+<canvas id="g" width="400" height="520"></canvas>
+<script>
+const c=document.getElementById('g'), ctx=c.getContext('2d');
+let y=260, v=0, gAcc=0.6, pipes=[], frame=0, score=0, gap=140;
+document.addEventListener('keydown', ()=> v=-9);
+function spawn(){ const top=80 + Math.random()*220; pipes.push({x:420,y:top}); }
+function draw(){
+  ctx.fillStyle='#071226'; ctx.fillRect(0,0,c.width,c.height);
+  v+=gAcc; y+=v;
+  // bird
+  ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(80,y,14,0,Math.PI*2); ctx.fill();
+  if(frame%100===0) spawn();
+  for(let i=pipes.length-1;i>=0;i--){
+    pipes[i].x -= 2.5;
+    ctx.fillStyle='#0ea5e9'; ctx.fillRect(pipes[i].x,0,48,pipes[i].y-gap);
+    ctx.fillRect(pipes[i].x,pipes[i].y,48,c.height-pipes[i].y);
+    if(pipes[i].x < 70 && pipes[i].x+48>70){ if(y < pipes[i].y-gap || y > pipes[i].y) return gameOver(); }
+    if(pipes[i].x + 48 < 0) { pipes.splice(i,1); score++; }
+  }
+  ctx.fillStyle='#e6eef8'; ctx.fillText('Score: '+score,10,26);
+  if(y>c.height||y<0) gameOver();
+  frame++;
+}
+function gameOver(){ alert('Game Over • Score: '+score); pipes=[]; score=0; y=260; v=0; }
+setInterval(draw,20);
+</script>
+</body></html>

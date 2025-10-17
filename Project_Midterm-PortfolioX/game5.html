@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport"content="width=device-width,initial-scale=1"><title>Quiz Mania</title>
+<style>body{margin:0;background:#071226;color:#e6eef8;font-family:Poppins, sans-serif;display:flex;align-items:center;flex-direction:column}.card{background:#0b2230;padding:18px;border-radius:12px;margin-top:18px;width:320px;text-align:center}button{background:#38bdf8;border:0;padding:10px 12px;border-radius:10px;margin:6px;cursor:pointer;color:#02111a;font-weight:700}</style>
+</head><body>
+<h1 style="color:#38bdf8;margin-top:12px">Quiz Mania</h1>
+<div class="card">
+  <h3 id="q">Question</h3>
+  <div id="opts"></div>
+  <p id="res" style="color:#94a3b8"></p>
+</div>
+<script>
+const quiz=[
+  {q:'What does HTML stand for?', a:['HyperText Markup Language','Home Tool Markup','Hyperlinks Text Mark'], c:0},
+  {q:'Which language styles a webpage?', a:['Python','CSS','C++'], c:1},
+  {q:'Which tag runs JavaScript?', a:['<script>','<style>','<meta>'], c:0}
+];
+let idx=0, score=0;
+const qEl=document.getElementById('q'), opts=document.getElementById('opts'), res=document.getElementById('res');
+function load(){ if(idx>=quiz.length){ qEl.textContent='Finished'; opts.innerHTML=''; res.textContent=`Score: ${score}/${quiz.length}`; return; } qEl.textContent=quiz[idx].q; opts.innerHTML=''; quiz[idx].a.forEach((t,i)=>{ const b=document.createElement('button'); b.textContent=t; b.addEventListener('click',()=>{ if(i===quiz[idx].c) score++; idx++; load(); }); opts.appendChild(b); }); }
+load();
+</script>
+</body></html>

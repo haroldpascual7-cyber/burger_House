@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport"content="width=device-width,initial-scale=1"><title>Memory Match</title>
+<style>
+body{margin:0;background:#071226;color:#e6eef8;font-family:Poppins, sans-serif;display:flex;flex-direction:column;align-items:center}
+h1{color:#38bdf8;margin-top:18px}
+.board{display:grid;grid-template-columns:repeat(4,92px);gap:10px;margin:18px}
+.card{width:92px;height:92px;border-radius:10px;background:#123046;display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;user-select:none;box-shadow:0 8px 20px rgba(2,6,23,.6)}
+.card.revealed{background:#38bdf8;color:#071226;transform:scale(1.03)}
+.footer{margin:12px;color:#94a3b8}
+button{background:#38bdf8;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Memory Match</h1>
+<div class="board"></div>
+<div class="footer">Moves: <span id="moves">0</span> • <button id="reset">Restart</button></div>
+<script>
+const symbols=['🍎','🍌','🍇','🍊','🍒','🥝','🍍','🍉'];
+let deck=[...symbols,...symbols].sort(()=>Math.random()-0.5);
+const board=document.querySelector('.board'), movesEl=document.getElementById('moves');
+let first=null, second=null, lock=false, moves=0, matches=0;
+function build(){
+  board.innerHTML=''; deck.forEach((s,i)=>{
+    const c=document.createElement('div'); c.className='card'; c.dataset.sym=s; c.dataset.idx=i; c.textContent='';
+    c.addEventListener('click', ()=> flip(c)); board.appendChild(c);
+  });
+}
+function flip(card){
+  if(lock||card===first||card.classList.contains('done'))return;
+  card.classList.add('revealed'); card.textContent=card.dataset.sym;
+  if(!first){ first=card; return; }
+  second=card; lock=true; moves++; movesEl.textContent=moves;
+  if(first.dataset.sym===second.dataset.sym){
+    first.classList.add('done'); second.classList.add('done'); matches+=1; resetTurn();
+    if(matches===symbols.length) setTimeout(()=>alert('You win! Moves: '+moves),250);
+  } else setTimeout(()=>{ first.classList.remove('revealed'); second.classList.remove('revealed'); first.textContent=''; second.textContent=''; resetTurn(); },700);
+}
+function resetTurn(){ [first,second]=[null,null]; lock=false; }
+document.getElementById('reset').addEventListener('click', ()=>{deck=[...symbols,...symbols].sort(()=>Math.random()-0.5); moves=0; movesEl.textContent=0; matches=0; build();});
+build();
+</script>
+</body></html>

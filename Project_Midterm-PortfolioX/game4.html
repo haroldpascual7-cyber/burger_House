@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport"content="width=device-width,initial-scale=1"><title>Tic Tac Toe</title>
+<style>body{margin:0;background:#071226;color:#e6eef8;font-family:Poppins, sans-serif;text-align:center}.grid{display:grid;grid-template-columns:repeat(3,100px);gap:10px;justify-content:center;margin-top:18px}.cell{width:100px;height:100px;border-radius:12px;background:#0b2230;display:flex;align-items:center;justify-content:center;font-size:2.4rem;cursor:pointer}</style>
+</head><body>
+<h1 style="color:#38bdf8;margin-top:12px">Tic Tac Toe</h1>
+<div class="grid" id="grid"></div>
+<p id="msg" style="color:#94a3b8"></p>
+<script>
+const gridEl=document.getElementById('grid'), msg=document.getElementById('msg'); let board=Array(9).fill(''), turn='X';
+function init(){ gridEl.innerHTML=''; board=Array(9).fill(''); turn='X'; msg.textContent=''; for(let i=0;i<9;i++){ const c=document.createElement('div'); c.className='cell'; c.addEventListener('click',()=>play(i,c)); gridEl.appendChild(c);} }
+function play(i,c){ if(board[i]||winner())return; board[i]=turn; c.textContent=turn; turn = turn==='X'?'O':'X'; const w=winner(); if(w) msg.textContent = w+' wins!'; else if(board.every(Boolean)) msg.textContent='Draw!'; }
+function winner(){ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; for(const [a,b,c] of lines) if(board[a] && board[a]===board[b] && board[a]===board[c]) return board[a]; return null; }
+init();
+</script>
+</body></html>

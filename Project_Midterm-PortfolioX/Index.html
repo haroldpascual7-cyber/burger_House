@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Harold N. Pascual | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous" defer></script>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <img src="MY WEBSITE LOGO.png" alt="Logo" class="logo-img">
+      <ul class="nav-links">
+        <li><a href="#profile" class="active">Profile</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="music-control">
+        <button id="musicToggle" title="Toggle background music">🔊</button>
+      </div>
+    </div>
+  </nav>
+
+  <header id="profile" class="hero">
+    <div class="hero-content">
+      <img src="image.png" alt="Harold" class="profile-pic" />
+      <h1>Harold N. Pascual</h1>
+      <h2 class="typing-text"></h2>
+      <p class="intro">Turning ideas into clean, creative, and functional digital experiences.</p>
+      <a class="btn" href="#contact">Hire Me</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="container fade-in">
+      <h2 class="section-title">About Me</h2>
+      <p>I’m an IT student passionate about crafting seamless and visually engaging web applications. I enjoy solving problems and learning new technologies.</p>
+      <p><strong>Goal:</strong> Become a full-stack developer building real-world solutions.</p>
+    </section>
+
+    <section id="skills" class="container fade-in">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><h3><i class="fab fa-html5"></i> HTML</h3><div class="progress"><span style="width:90%">90%</span></div></div>
+        <div class="skill-card"><h3><i class="fab fa-css3-alt"></i> CSS</h3><div class="progress"><span style="width:85%">85%</span></div></div>
+        <div class="skill-card"><h3><i class="fab fa-js"></i> JavaScript</h3><div class="progress"><span style="width:80%">80%</span></div></div>
+        <div class="skill-card"><h3><i class="fab fa-node-js"></i> Node.js</h3><div class="progress"><span style="width:75%">75%</span></div></div>
+        <div class="skill-card"><h3><i class="fab fa-react"></i> Express.js</h3><div class="progress"><span style="width:70%">70%</span></div></div>
+      </div>
+    </section>
+
+    <section id="games" class="container fade-in">
+      <h2 class="section-title">Games</h2>
+      <p class="games-intro">Click <strong>Play Now</strong> to open each game inside a modal. (All games are local HTML/JS files.)</p>
+
+      <div class="games-grid">
+        <div class="game-card" data-game="game1.html">
+          <img src="game1.jpg" alt="Memory Match" class="game-img">
+          <div class="game-info"><h3>Memory Match</h3><p>Match pairs of cards.</p><button class="btn btn-small play-btn">Play Now</button></div>
+        </div>
+
+        <div class="game-card" data-game="game2.html">
+          <img src="game2.jpg" alt="Snake Game" class="game-img">
+          <div class="game-info"><h3>Snake Game</h3><p>Classic snake with smooth controls.</p><button class="btn btn-small play-btn">Play Now</button></div>
+        </div>
+
+        <div class="game-card" data-game="game3.html">
+          <img src="game3.jpg" alt="Flappy Bird" class="game-img">
+          <div class="game-info"><h3>Flappy Bird</h3><p>Fly through obstacles.</p><button class="btn btn-small play-btn">Play Now</button></div>
+        </div>
+
+        <div class="game-card" data-game="game4.html">
+          <img src="game4.jpg" alt="Tic Tac Toe" class="game-img">
+          <div class="game-info"><h3>Tic Tac Toe</h3><p>2-player classic.</p><button class="btn btn-small play-btn">Play Now</button></div>
+        </div>
+
+        <div class="game-card" data-game="game5.html">
+          <img src="game5.jpg" alt="Quiz Mania" class="game-img">
+          <div class="game-info"><h3>Quiz Mania</h3><p>Multiple-choice trivia.</p><button class="btn btn-small play-btn">Play Now</button></div>
+        </div>
+      </div>
+    </section>
+
+    <blockquote class="dev-quote fade-in">“I will not give up because in IT, every problem has a solution waiting to be coded.”</blockquote>
+
+    <section id="contact" class="container fade-in">
+      <h2 class="section-title">Contact</h2>
+      <p><i class="fas fa-phone"></i> +63 953 389 8268</p>
+      <div class="contact-links">
+        <a href="mailto:haroldpascual7@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+        <a href="https://github.com/haroldpascual7-cyber" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://www.facebook.com/share/1Cf32jVYhc/" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="gameModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal">✕</button>
+      <iframe id="gameFrame" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Background audio (optional) - supply your own file "bg-music.mp3" in folder -->
+  <audio id="bgMusic" loop>
+    <source src="bg-music.mp3" type="audio/mpeg">
+    <!-- if you don't have a file, the button will do nothing -->
+  </audio>
+
+  <script>
+    /* Typing effect */
+    const typedEl = document.querySelector('.typing-text');
+    const words = ['Web Developer','Game Developer','Designer','Tech Enthusiast'];
+    let w=0, c=0, del=false;
+    function typeTick(){
+      const word = words[w];
+      typedEl.textContent = "I'm a " + word.slice(0,c);
+      if(!del) c++; else c--;
+      if(!del && c>word.length){ del=true; setTimeout(typeTick,900); return; }
+      if(del && c<0){ del=false; w=(w+1)%words.length; c=0; }
+      setTimeout(typeTick, del?60:110);
+    }
+    typeTick();
+
+    /* Fade-in on scroll */
+    const fades = document.querySelectorAll('.fade-in');
+    function checkFade(){
+      fades.forEach(el=>{
+        if(el.getBoundingClientRect().top < window.innerHeight - 80) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', checkFade);
+    checkFade();
+
+    /* Modal and game loading */
+    const modal = document.getElementById('gameModal');
+    const frame = document.getElementById('gameFrame');
+    document.querySelectorAll('.play-btn').forEach(btn=>{
+      btn.addEventListener('click', e => {
+        const card = e.target.closest('.game-card');
+        const src = card.dataset.game;
+        frame.src = src;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+    });
+    document.querySelector('.modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if(e.target===modal) closeModal(); });
+    function closeModal(){
+      modal.classList.remove('open');
+      frame.src = '';
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    /* Background music toggle */
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicToggle');
+    let musicOn = false;
+    musicBtn.addEventListener('click', () => {
+      musicOn = !musicOn;
+      if(musicOn) { music.play().catch(()=>{}); musicBtn.textContent='🔈'; }
+      else { music.pause(); musicBtn.textContent='🔊'; }
+    });
+
+    /* Simple nav active link highlight */
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('main section, header');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        const top = s.offsetTop - 80, h = s.clientHeight;
+        if(window.scrollY >= top && window.scrollY < top + h) current = s.id || 'profile';
+      });
+      navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#'+current); });
+    });
+  </script>
+</body>
+</html>
